@@ -1,0 +1,54 @@
+@model AspNetCoreMvcWebSite.Models.AIImage
+
+@{
+    ViewData["Title"] = "Edit AI Image";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/aiimage.css" asp-append-version="true" />
+}
+
+<div class="aiimage-page">
+    <h1 class="form-heading">Edit AI Image</h1>
+    <div class="row g-4">
+        <div class="col-md-7">
+            <form asp-action="Edit" enctype="multipart/form-data" class="aiimage-form">
+                <div asp-validation-summary="ModelOnly" class="text-warning"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group">
+                    <label asp-for="Prompt" class="control-label"></label>
+                    <textarea asp-for="Prompt" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Prompt" class="text-warning"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ImageGenerator" class="control-label"></label>
+                    <input asp-for="ImageGenerator" class="form-control" />
+                    <span asp-validation-for="ImageGenerator" class="text-warning"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="UploadDate" class="control-label"></label>
+                    <input asp-for="UploadDate" class="form-control" readonly />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Like" class="control-label"></label>
+                    <input asp-for="Like" class="form-control" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="control-label" for="File">Upload image file (leave empty to keep the current image)</label>
+                    <input type="file" id="File" name="File" accept="image/*" class="form-control" data-preview="image-preview" />
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
+            </form>
+            <a asp-action="Index" class="aiimage-back">Back to List</a>
+        </div>
+        <div class="col-md-5">
+            <img id="image-preview" class="aiimage-preview" src="~/uploads/@Model.Filename" alt="@Model.Prompt" />
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

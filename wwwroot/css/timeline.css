@@ -1,0 +1,159 @@
+/*------------- page -------------*/
+.timeline-page {
+  background-color: black;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../web-image/background-image-2.avif');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 0 5vw 6vw 5vw;
+}
+
+/*------------- intro -------------*/
+.content-box {
+  padding: 4vw 10vw 3vw 10vw;
+}
+
+.content-box h2 {
+  font-family: 'Anton', sans-serif;
+  background-image: linear-gradient(to right, brown, brown, yellow, white, yellow, brown, brown);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: brown;
+  font-size: 5vw;
+  font-weight: normal;
+}
+
+.content-box p {
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  font-size: 1.4vw;
+}
+
+/*------------- timeline -------------*/
+.timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* centre line */
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  background-color: #f8bd08;
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 1rem 2.5rem;
+}
+
+.timeline-item.left {
+  left: 0;
+}
+
+.timeline-item.right {
+  left: 50%;
+}
+
+/* dot on the centre line */
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  background-color: black;
+  border: 4px solid #f8bd08;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline-item.right::after {
+  left: -10px;
+}
+
+.timeline-content {
+  background-color: black;
+  border: 1px solid #f8bd08;
+  padding: 1.5rem;
+}
+
+.timeline-content h3 {
+  font-family: 'Oxygen', sans-serif;
+  color: #f8bd08;
+  font-size: 1.3rem;
+  text-shadow: 2px 2px 0px navy;
+}
+
+.timeline-content h3 i {
+  margin-right: 0.4rem;
+}
+
+.timeline-content p {
+  font-family: 'Lato', sans-serif;
+  color: white;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/*------------- small screens: one column -------------*/
+@media (max-width: 768px) {
+  .content-box h2 {
+    font-size: 2rem;
+  }
+
+  .content-box p {
+    font-size: 1rem;
+  }
+
+  .timeline::after {
+    left: 20px;
+  }
+
+  .timeline-item,
+  .timeline-item.right {
+    width: 100%;
+    left: 0;
+    padding-left: 50px;
+    padding-right: 0;
+  }
+
+  .timeline-item.left::after,
+  .timeline-item.right::after {
+    left: 10px;
+    right: auto;
+  }
+}
+
+/*------------- phones -------------*/
+@media (max-width: 576px) {
+  .content-box {
+    padding: 6vw 0 4vw 0;
+  }
+
+  .content-box h2 {
+    font-size: 1.6rem;
+  }
+
+  .content-box p {
+    font-size: 0.95rem;
+  }
+
+  .timeline-content {
+    padding: 1rem;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.1rem;
+  }
+}

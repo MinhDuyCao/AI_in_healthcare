@@ -1,0 +1,125 @@
+﻿@model IEnumerable<AIImage>
+@{ ViewData["Title"] = "Home Page"; }
+
+
+<div class="introduction">
+    <section class="first-text">
+        <h3 class="heading-first-text">Generative Artificial Intelligence in healthcare</h3>
+        <p>
+            Generative artificial intelligence is artificial intelligence capable of generating
+            text, images, videos, or other data using generative models, often in response to
+            prompts. Generative AI models learn the patterns and structure of their input training
+            data and then generate new data that has similar characteristics.
+            <br><em>Wikipedia</em>
+        </p>
+    </section>
+</div>
+
+<div class="body-text">
+    <section class="AI-diagnostics scroll-block">
+        <div class="text-box" data-link="https://en.wikipedia.org/wiki/Artificial_intelligence_in_healthcare">
+            <h3>AI Diagnostics</h3>
+            <p>AI diagnostics is the use of artificial intelligence (AI) and machine learning (ML) algorithms to analyze medical data, such as images, lab results, and patient records,
+                to assist healthcare professionals in diagnosing diseases and conditions.
+                AI diagnostics can help improve accuracy, speed, and efficiency in the diagnostic process, leading to better patient outcomes.
+            </p>
+        </div>
+        <div class="block-images">
+            <figure>
+                <img src="~/web-image/ai-scan-1.avif" alt="Digital human figure over a red medical cross and circuit lines" />
+                <figcaption>
+                    AI maps the human body from scans to spot signs of disease quickly and accurately.
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="~/web-image/ai-scan-2.avif" alt="Robotic hand passing a human heart to a human hand" />
+                <figcaption>
+                    AI and doctors work hand in hand to reach faster, more confident diagnoses.
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="AI-assistants scroll-block">
+        <div class="block-images">
+            <figure>
+                <a href="https://openai.com/index/dall-e-3/">
+                    <img src="~/web-image/ai-doctor-2.avif" alt="Modern operating room with robotic surgical arms" />
+                </a>
+                <figcaption>
+                    Smart hospital rooms connect robots and AI assistants to support patients around the clock.
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="~/web-image/ai-doctor-1.avif" alt="Robotic surgery system beside an operating table" />
+                <figcaption>
+                    AI-guided robots assist surgeons with precise, steady movements.
+                </figcaption>
+            </figure>
+        </div>
+        <div class="text-box" data-link="https://en.wikipedia.org/wiki/Chatbot">
+            <h3>Virtual Health Assistants</h3>
+            <p>Virtual health assistants are AI-powered applications that provide patients with 24/7 access to medical information, appointment scheduling,
+                and basic health advice. They can help reduce the burden on healthcare providers and improve patient engagement.
+            </p>
+        </div>
+    </section>
+
+    <section class="AI-predictive scroll-block">
+        <div class="text-box" data-link="https://en.wikipedia.org/wiki/Predictive_analytics">
+            <h3>Predictive Analytics</h3>
+            <p>
+                Predictive analytics in healthcare uses AI and machine learning algorithms to analyze historical and real-time data to predict future health events, such as disease outbreaks, patient readmissions, and treatment outcomes.
+                It helps healthcare providers make informed decisions and improve patient care.
+            </p>
+        </div>
+        <div class="block-images">
+            <figure>
+                <img src="~/web-image/ai-company-2.avif" alt="Glowing AI chip on a dark circuit board" />
+                <figcaption>
+                    Powerful AI chips process patient data to forecast future health risks.
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="~/web-image/ai-company-1.avif" alt="Robot hand shaking hands with a businessman" />
+                <figcaption>
+                    Companies partner with AI to predict outbreaks and hospital readmissions.
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="upload-block" id="upload-block">
+        <h3>Upload AI images</h3>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <p class="upload-text"><a asp-controller="AIImage" asp-action="Create">Click here to upload a new AI image.</a></p>
+        }
+        else
+        {
+            <p class="upload-text">Please <a asp-area="Identity" asp-page="/Account/Login">login</a> or
+            <a asp-area="Identity" asp-page="/Account/Register">register</a> to upload your AI images.</p>
+        }
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="ai-image-list">
+                @foreach (var item in Model)
+                {
+                    <div class="ai-image-card">
+                        <a class="ai-image-hover" asp-controller="AIImage" asp-action="Index" asp-fragment="image-@item.Id">
+                            <img src="~/uploads/@item.Filename" alt="@item.Prompt" />
+                            <span class="ai-image-caption">@item.Prompt</span>
+                        </a>
+                        <p>Like: @item.Like</p>
+                    </div>
+                }
+            </div>
+            <p class="upload-text"><a asp-controller="AIImage" asp-action="Index">See all AI images</a></p>
+        }
+        else
+        {
+            <p class="upload-text">No AI images have been uploaded yet.</p>
+        }
+    </section>
+</div>

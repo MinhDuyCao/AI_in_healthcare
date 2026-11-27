@@ -1,0 +1,64 @@
+@model AspNetCoreMvcWebSite.Models.AIImage
+
+@{
+    ViewData["Title"] = "AI Image Details";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/aiimage.css" asp-append-version="true" />
+}
+
+<div class="aiimage-page">
+    <h1 class="form-heading">AI Image Details</h1>
+    <div class="row g-4">
+        <div class="col-md-7 aiimage-details">
+            <dl class="row">
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Prompt)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Prompt)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.ImageGenerator)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.ImageGenerator)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.UploadDate)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.UploadDate)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Filename)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Filename)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Like)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Like)
+                </dd>
+            </dl>
+            <div class="aiimage-buttons">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-action="IncreaseLike" asp-route-id="@Model.Id" asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })" class="btn btn-primary btn-sm">Like (@Model.Like)</a>
+                }
+                @if (User.IsInRole("admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm">Delete</a>
+                }
+            </div>
+            <a asp-action="Index" class="aiimage-back">Back to List</a>
+        </div>
+        <div class="col-md-5">
+            <img src="~/uploads/@Model.Filename" alt="@Model.Prompt" class="aiimage-preview" />
+        </div>
+    </div>
+</div>

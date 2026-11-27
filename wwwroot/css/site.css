@@ -1,0 +1,438 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/*-----------------Base structure, footer, heading---------------*/
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.heading-first-text {
+  font-family: 'Anton', sans-serif;
+  background-image: linear-gradient(to right, brown, brown, yellow, white, yellow, brown, brown);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: brown;
+  padding: 9vw 2vw 0vw 2vw;
+  text-align: center;
+  font-size: 7vw;
+  font-weight: normal;
+  margin: 0;
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  background-color: black;
+  border-top: 1px solid #f8bd08;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.footer-links a {
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #f8bd08;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-icons a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid white;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.footer-icons .icon-google:hover   { background-color: #db4437; }
+.footer-icons .icon-youtube:hover  { background-color: #ff0000; }
+.footer-icons .icon-twitter:hover  { background-color: #333333; }
+.footer-icons .icon-facebook:hover { background-color: #1877f2; }
+.footer-icons .icon-linkedin:hover { background-color: #0a66c2; }
+
+.upload-text,
+.upload-text a {
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  font-size: 1.2vw;
+}
+
+
+/* ----------------introduction----------------- */
+.introduction{
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(../web-image/background-image-1.avif);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 0 5vw 6vw 5vw; /* keep text away from the browser edges, room below the paragraph */
+}
+
+
+.introduction h3{
+  font-family: 'Anton',sans-serif; 
+  background-image: linear-gradient(to right, brown, brown, yellow, white,yellow, brown, brown); 
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent; 
+  -webkit-text-stroke-width: 1px; 
+  -webkit-text-stroke-color: brown; 
+  padding:9vw 2vw 0vw 2vw; 
+  text-align: center; 
+  font-size: 7vw;
+}
+
+.introduction p{
+  font-family: 'Montserrat', sans-serif; 
+  font-size: 2vw; 
+  text-align: center;
+  color: white;
+}
+
+/*------------------ body text -------------------*/
+
+.body-text{
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(../web-image/background-image-2.avif);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+
+.block-images{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 1rem;
+}
+
+.text-box h3{
+  font-family: 'Anton', sans-serif;
+  color:#f8bd08;
+  font-size: 4vw;
+  text-shadow: 2px 2px 0px navy, 2px 2px 4px white;
+}
+
+.text-box p{
+  font-family: 'Lato', sans-serif;
+  color: white;
+  font-size: 1.5vw;
+}
+
+.text-box a:hover {
+  background-color: #f8bd08;
+  color: black;
+}
+
+/* -------------------Scroll reveal (class added by site.js)----------*/
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------Image and caption----------*/
+
+.block-images {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+}
+
+.block-images figure {
+  flex: 1;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  transition: box-shadow 0.5s ease, transform 0.5s ease;
+}
+
+.block-images figure a,
+.block-images figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.block-images figure img {
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+/* hover: fade the image out and show its caption on top */
+.block-images figure:hover img {
+  opacity: 0.15;
+}
+
+.block-images figure:hover figcaption {
+  opacity: 1;
+}
+
+.block-images figcaption {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  bottom: 0px;
+  left: 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5vw;
+  color: white;
+  font: normal 1.2vw arial;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+
+/*------------------ Row display ----------*/
+
+
+.scroll-block {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  padding: 6vw 5vw; 
+  margin-bottom: 12vw;
+  transition: opacity 0.8s ease;
+}
+
+/*-------------- Upload image ------------*/
+
+.ai-image-list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  gap: 1.5vw;
+  margin: 2vw 0;
+  text-align: left;
+}
+
+.ai-image-card {
+  background-color: black;
+  border: 1px solid white;
+  padding: 0.5rem;
+}
+
+.ai-image-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+    .ai-image-hover {
+  position: relative;
+  display: block;
+}
+
+.ai-image-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  color: white;
+  font-size: 0.8rem;
+  text-align: center;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ai-image-hover:hover img {
+  opacity: 0.15;
+}
+
+.ai-image-hover:hover .ai-image-caption {
+  opacity: 1;
+}
+
+.upload-block .ai-image-card p {
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0 0;
+}
+
+.upload-block{
+  text-align: center;
+  padding: 0 5vw 4vw 5vw;
+}
+
+.upload-block h3{
+  font-family: 'Anton', sans-serif;
+  color:#f8bd08;
+  font-size: 4vw;
+  text-shadow: 2px 2px 0px navy, 2px 2px 4px white;
+}
+
+.upload-block p{
+  font-family: 'Lato', sans-serif;
+  color: white;
+  font-size: 1.5vw;
+}
+
+
+/*---------------media query ----------*/
+@media (max-width: 992px) {
+  .ai-image-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* text box on top, the 2 images side by side underneath */
+  .scroll-block {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4vw;
+  }
+
+  .scroll-block .text-box {
+    order: -1; /* keeps the text first even when the images come first in the HTML */
+    text-align: center;
+  }
+
+  .text-box h3 {
+    font-size: 7vw;
+  }
+
+  .text-box p {
+    font-size: 2.5vw;
+  }
+
+  .block-images {
+    gap: 3vw;
+  }
+
+  .block-images figcaption {
+    font-size: 2.2vw;
+  }
+
+  .heading-first-text,
+  .introduction h3 {
+    font-size: 9vw;
+  }
+
+  .introduction p {
+    font-size: 2.8vw;
+  }
+
+  .upload-block h3 {
+    font-size: 7vw;
+  }
+
+  .upload-text,
+  .upload-text a,
+  .upload-block p {
+    font-size: 2.5vw;
+  }
+}
+
+@media (max-width: 576px) {
+  .ai-image-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .text-box h3 {
+    font-size: 9vw;
+  }
+
+  .text-box p {
+    font-size: 4vw;
+  }
+
+  .block-images figcaption {
+    font-size: 3.2vw;
+  }
+
+  .heading-first-text,
+  .introduction h3 {
+    font-size: 11vw;
+  }
+
+  .introduction p {
+    font-size: 4vw;
+  }
+
+  .upload-block h3 {
+    font-size: 9vw;
+  }
+
+  .upload-text,
+  .upload-text a,
+  .upload-block p {
+    font-size: 4vw;
+  }
+}
+

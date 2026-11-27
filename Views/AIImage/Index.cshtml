@@ -1,0 +1,59 @@
+@model IEnumerable<AspNetCoreMvcWebSite.Models.AIImage>
+
+@{
+    ViewData["Title"] = "AI Images";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/aiimage.css" asp-append-version="true" />
+}
+
+<div class="aiimage-banner">
+    <h1 class="heading-first-text">List of AI Images</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p class="upload-text"><a asp-action="Create">Click here to upload a new AI image</a></p>
+    }
+    else
+    {
+        <p class="upload-text">Please <a asp-area="Identity" asp-page="/Account/Login">login</a> or
+            <a asp-area="Identity" asp-page="/Account/Register">register</a> to upload your AI images.</p>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <p class="aiimage-empty">No AI images have been uploaded yet.</p>
+}
+
+<div class="aiimage-list">
+    @foreach (var item in Model)
+    {
+        <article class="aiimage-row" id="image-@item.Id">
+            <div class="aiimage-picture">
+                <img class="aiimage-single" src="~/uploads/@item.Filename" alt="@item.Prompt" />
+                <div class="aiimage-repeat" aria-hidden="true">
+                    <img src="~/uploads/@item.Filename" alt="" />
+                    <img src="~/uploads/@item.Filename" alt="" />
+                    <img src="~/uploads/@item.Filename" alt="" />
+                </div>
+            </div>
+            <div class="aiimage-text">
+                <h3>@item.ImageGenerator</h3>
+                <p>@item.Prompt</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="aiimage-buttons">
+                        <a asp-action="IncreaseLike" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Like (@item.Like)</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                        @if (User.IsInRole("admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-success btn-sm">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                        }
+                    </div>
+                }
+            </div>
+        </article>
+    }
+</div>
